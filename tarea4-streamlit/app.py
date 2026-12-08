@@ -7,8 +7,6 @@ import seaborn as sns
 st.set_page_config(page_title="Dashboard Esperanza de Vida (OMS)", layout="wide")
 st.title("Analisis de Esperanza de Vida (OMS) - Tarea 4")
 
-dfrom pathlib import Path
-
 @st.cache_data
 def cargar_datos():
     ruta_csv = Path(__file__).resolve().parent / "Datos de esperanza de vida.csv"
