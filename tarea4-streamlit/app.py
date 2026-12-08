@@ -7,12 +7,13 @@ import seaborn as sns
 st.set_page_config(page_title="Dashboard Esperanza de Vida (OMS)", layout="wide")
 st.title("Analisis de Esperanza de Vida (OMS) - Tarea 4")
 
-@st.cache_data
+df = cargar_datos()
 def cargar_datos():
     ruta_csv = Path(__file__).resolve().parent / "Datos de esperanza de vida.csv"
     df = pd.read_csv(ruta_csv)
     df.columns = df.columns.str.strip()
     return df
+   @st.cache_data 
 
 st.sidebar.header("Filtros")
 estados = sorted(df["Status"].dropna().unique())
