@@ -14,8 +14,6 @@ def cargar_datos():
     df.columns = df.columns.str.strip()
     return df
 
-df = cargar_datos()
-
 st.sidebar.header("Filtros")
 estados = sorted(df["Status"].dropna().unique())
 estado_sel = st.sidebar.multiselect("Estado del pais (Status):", estados, default=estados)
